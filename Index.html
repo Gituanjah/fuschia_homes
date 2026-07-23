@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fuchsia Homes — Home, considered.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div class="brand">
+          <div class="brand-mark">FH</div>
+          <span class="brand-name display">Fuchsia Homes</span>
+        </div>
+
+        <nav class="main-nav">
+          <a href="#shop">Shop</a>
+          <a href="#categories">Categories</a>
+          <a href="#about">About</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="whatsapp-pill"
+            href="https://wa.me/254792388713"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+          <button class="cart-btn" id="cartToggle" aria-label="Open cart">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="cart-count" id="cartCount" hidden>0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow mono">NAIROBI · HOME EDIT</div>
+        <h1 class="display hero-title">
+          Small objects,<br /><em>considered</em> living.
+        </h1>
+        <p class="hero-sub">
+          A tight, honest edit of kitchen, storage and décor pieces — chosen for
+          how they work, not just how they photograph.
+        </p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn btn-primary">Browse the edit</a>
+          <a
+            href="https://wa.me/254792388713"
+            target="_blank"
+            rel="noreferrer"
+            class="btn btn-outline"
+            >Ask on WhatsApp</a
+          >
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image">
+          <svg
+            width="72"
+            height="72"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#8F1259"
+            stroke-width="1.2"
+          >
+            <path d="m6 2 3 6 6-3-3 6" />
+            <path d="M8 8 3 21l8-4" />
+            <path d="M11 11 21 3" />
+          </svg>
+          <div class="hero-card">
+            <div>
+              <div class="hero-card-title">Chef's Knife Set</div>
+              <div class="hero-card-sub">This week's pick</div>
+            </div>
+            <div class="mono hero-card-price">KSh 2,500</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category swatches -->
+    <section id="categories" class="wrap categories">
+      <div class="swatches" id="swatches">
+        <button class="swatch active" data-cat="All">All</button>
+        <button class="swatch" data-cat="Kitchen">Kitchen</button>
+        <button class="swatch" data-cat="Appliances">Appliances</button>
+        <button class="swatch" data-cat="Storage">Storage</button>
+        <button class="swatch" data-cat="Décor">Décor</button>
+      </div>
+    </section>
+
+    <!-- Product grid -->
+    <section id="shop" class="wrap">
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about" class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <div class="display footer-brand">Fuchsia Homes</div>
+          <div class="footer-tag">
+            Home essentials that blend elegance, simplicity &amp; function.
+            Nairobi, Kenya.
+          </div>
+        </div>
+        <div class="footer-contact">
+          <span>📞 0792 388 713</span>
+          <span>📍 Delivery countrywide</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cart drawer -->
+    <div class="overlay" id="cartOverlay"></div>
+    <aside class="drawer" id="cartDrawer">
+      <div class="drawer-header">
+        <div class="display drawer-title">Your cart</div>
+        <button class="icon-btn" id="cartClose" aria-label="Close cart">
+          ✕
+        </button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-footer" id="cartFooter" hidden>
+        <div class="subtotal-row">
+          <span>Subtotal</span>
+          <span class="mono" id="cartSubtotal">KSh 0</span>
+        </div>
+        <button class="btn btn-primary full" id="checkoutBtn">Checkout</button>
+      </div>
+    </aside>
+
+    <!-- Checkout modal -->
+    <div class="overlay" id="checkoutOverlay"></div>
+    <div class="modal" id="checkoutModal">
+      <div class="modal-header">
+        <div class="display modal-title" id="modalTitle">Checkout</div>
+        <button class="icon-btn" id="checkoutClose" aria-label="Close checkout">
+          ✕
+        </button>
+      </div>
+
+      <div id="checkoutForm">
+        <p class="modal-note">
+          Orders are confirmed over WhatsApp, same as it's always been — just
+          quicker to put together. Fill this in and we'll open a message with
+          your order pre-written.
+        </p>
+        <form id="orderForm">
+          <input required type="text" id="custName" placeholder="Full name" />
+          <input
+            required
+            type="text"
+            id="custPhone"
+            placeholder="Phone number"
+          />
+          <input
+            required
+            type="text"
+            id="custLocation"
+            placeholder="Delivery location (e.g. Kilimani, Nairobi)"
+          />
+          <textarea
+            id="custNotes"
+            rows="2"
+            placeholder="Notes (optional)"
+          ></textarea>
+          <div class="order-summary" id="orderSummary"></div>
+          <button type="submit" class="btn btn-primary full">
+            Send order on WhatsApp
+          </button>
+        </form>
+      </div>
+
+      <div id="checkoutSent" hidden>
+        <div class="sent-check">✓</div>
+        <p class="modal-note center">
+          WhatsApp should have opened in a new tab with your order pre-filled.
+          Just hit send there to confirm with Fuchsia Homes.
+        </p>
+        <a
+          href="#"
+          id="reopenWhatsapp"
+          target="_blank"
+          rel="noreferrer"
+          class="btn btn-dark full"
+          >Open WhatsApp again</a
+        >
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
